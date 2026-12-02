@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You ❤️</title>
+<style>
+:root{--bg1:#ffe3ec;--bg2:#ffc2d6;--card:rgba(255,255,255,.8);--text:#4a1228;--muted:#9b4a68;--accent:#e63971;--accent2:#ff7aa2;--field:#fff;--border:#f5b5c9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a0d1a;--bg2:#4a1230;--card:rgba(40,14,26,.8);--text:#ffe6ee;--muted:#e8a1ba;--field:#3a1626;--border:#7a2a4a}}
+:root[data-theme="dark"]{--bg1:#2a0d1a;--bg2:#4a1230;--card:rgba(40,14,26,.8);--text:#ffe6ee;--muted:#e8a1ba;--field:#3a1626;--border:#7a2a4a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:Georgia,"Times New Roman",serif;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.heart{position:fixed;bottom:-40px;pointer-events:none;animation:rise linear forwards;z-index:0}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.screen{position:relative;z-index:1;width:min(92vw,380px);text-align:center;transition:opacity .8s,transform .8s}
+.hide{opacity:0;transform:scale(.9);pointer-events:none;position:absolute}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:24px;padding:32px 24px;box-shadow:0 20px 50px rgba(230,57,113,.25)}
+.beat{font-size:54px;display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1.05)}60%{transform:scale(1.2)}}
+h1{font-size:26px;margin:8px 0 4px}
+p.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+input{width:100%;padding:14px 16px;margin-bottom:12px;border-radius:14px;border:1.5px solid var(--border);background:var(--field);color:var(--text);font-size:16px;font-family:inherit;outline:none}
+input:focus{border-color:var(--accent)}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:17px;font-family:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(230,57,113,.4)}
+button:active{transform:scale(.97)}
+#err{min-height:20px;color:var(--accent);font-size:14px;margin-top:10px}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#sorry{max-height:100vh;overflow-y:auto;padding:16px 0}
+#sorry h2{font-size:34px;margin:6px 0 14px;color:var(--accent);animation:glow 2s infinite alternate}
+@keyframes glow{from{text-shadow:0 0 4px rgba(230,57,113,.2)}to{text-shadow:0 0 18px rgba(230,57,113,.7)}}
+.line{opacity:0;transform:translateY(14px);font-size:18px;line-height:1.55;margin:0 0 12px;animation:fadeup .9s forwards}
+@keyframes fadeup{to{opacity:1;transform:none}}
+.sign{font-style:italic;color:var(--muted);margin-top:18px}
+.burst{position:fixed;left:50%;top:40%;pointer-events:none;z-index:2;animation:fly 1.6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+</style>
+</head>
+<body>
+<div class="screen" id="login">
+  <div class="card" id="card">
+    <div class="beat">💖</div>
+    <h1>Just for You</h1>
+    <p class="sub">Login to open my heart</p>
+    <input id="u" placeholder="Username" autocomplete="off" autocapitalize="off">
+    <input id="p" type="password" placeholder="Password" autocomplete="off">
+    <button id="go">Login ❤️</button>
+    <div id="err"></div>
+  </div>
+</div>
+
+<div class="screen hide" id="sorry">
+  <div class="beat">💞</div>
+  <h2>I’m Sorry, My Love</h2>
+  <div id="lines"></div>
+</div>
+
+<script>
+var EMOJI=["❤️","💖","💕","💗","🌹","💘"];
+function floatHeart(){
+  var h=document.createElement("span");
+  h.className="heart";
+  h.textContent=EMOJI[Math.floor(Math.random()*EMOJI.length)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*26)+"px";
+  h.style.opacity=.35+Math.random()*.5;
+  h.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(h);
+  setTimeout(function(){h.remove()},12500);
+}
+setInterval(floatHeart,450);
+for(var i=0;i<8;i++)setTimeout(floatHeart,i*120);
+
+function burst(){
+  for(var i=0;i<36;i++){
+    var b=document.createElement("span");
+    b.className="burst";
+    b.textContent=EMOJI[i%EMOJI.length];
+    var a=Math.random()*Math.PI*2,d=120+Math.random()*220;
+    b.style.setProperty("--dx",Math.cos(a)*d+"px");
+    b.style.setProperty("--dy",Math.sin(a)*d+"px");
+    b.style.fontSize=(18+Math.random()*22)+"px";
+    document.body.appendChild(b);
+    setTimeout(function(x){x.remove()}.bind(null,b),1700);
+  }
+}
+
+var MSG=[
+  "I know I hurt you, and I’m truly sorry.",
+  "You mean the world to me, and I never want to be the reason you feel sad.",
+  "I was wrong, and I’m learning to do better for you.",
+  "Please forgive me, my love. Let me hold your hand again.",
+  "I love you more than words can say. ❤️"
+];
+
+function openSorry(){
+  document.getElementById("login").classList.add("hide");
+  var s=document.getElementById("sorry");
+  setTimeout(function(){s.classList.remove("hide")},500);
+  burst();
+  setTimeout(burst,900);
+  var box=document.getElementById("lines");
+  MSG.forEach(function(t,i){
+    var p=document.createElement("p");
+    p.className="line";
+    p.style.animationDelay=(1.2+i*1.6)+"s";
+    p.textContent=t;
+    box.appendChild(p);
+  });
+  var sg=document.createElement("p");
+  sg.className="line sign";
+  sg.style.animationDelay=(1.2+MSG.length*1.6)+"s";
+  sg.textContent="Forever yours 💕";
+  box.appendChild(sg);
+  setTimeout(burst,(1.2+MSG.length*1.6)*1000);
+  setInterval(floatHeart,200);
+}
+
+function tryLogin(){
+  var u=document.getElementById("u").value.trim();
+  var p=document.getElementById("p").value.trim();
+  if(u==="SaviGiri"&&p==="Love"){openSorry();return}
+  var c=document.getElementById("card");
+  c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+  document.getElementById("err").textContent="Oops, try again, my love 💔";
+}
+document.getElementById("go").addEventListener("click",tryLogin);
+["u","p"].forEach(function(id){
+  document.getElementById(id).addEventListener("keydown",function(e){if(e.key==="Enter")tryLogin()});
+});
+</script>
+</body>
+</html>
